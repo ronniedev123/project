@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        :root{
+            --radius: 18px;
+            --bg-gradient: radial-gradient(circle at top,#4e1ecf 0%, #311a65 45%, #1a1035 100%);
+            --glass: rgba(255,255,255,0.10);
+            --glass-heavy: rgba(255,255,255,0.18);
+            --border-glass: rgba(255,255,255,0.22);
+            --accent-start: #ffb703;
+            --accent-end: #ff006e;
+            --text: #ffffff;
+            --muted: #e6e6e6;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI";
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%;margin:0}
+        body{
+            margin:0;
+            background:var(--bg-gradient);
+            color:var(--text);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+            font-family:Inter,system-ui,sans-serif;
+        }
+        .register-container{
+            width:100%;
+            max-width:420px;
+            background:rgba(0,0,0,0.45);
+            border-radius:var(--radius);
+            padding:34px;
+            border:1px solid rgba(255,255,255,0.25);
+            backdrop-filter:blur(16px);
+            box-shadow:0 12px 40px rgba(0,0,0,0.25);
+            animation:fadeIn 0.65s ease;
+        }
+        @keyframes fadeIn{
+            from{opacity:0;transform:translateY(15px)}
+            to{opacity:1;transform:translateY(0)}
+        }
+        h2{
+            text-align:center;
+            margin:0 0 20px;
+            font-size:28px;
+            color:var(--text);
+            font-weight:700;
+            letter-spacing:-0.5px;
+        }
+        .form-group{margin-bottom:18px}
+        label{
+            display:block;
+            color:white;
+            font-size:14px;
+            margin-bottom:6px;
+            font-weight:600;
+        }
+        input{
+            width:100%;
+            padding:12px;
+            border-radius:12px;
+            background:rgba(0,0,0,0.35);
+            border:1px solid rgba(255,255,255,0.45);
+            color:var(--text);
+            font-size:15px;
+            transition:0.25s ease;
+        }
+        input:focus{
+            outline:none;
+            border-color:var(--accent-start);
+            background:rgba(0,0,0,0.50);
+            box-shadow:0 0 0 5px rgba(0,0,0,0.06);
+        }
+        input::placeholder{
+            color:#f1f1f1;
+        }
+        button{
+            width:100%;
+            padding:12px 20px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.25s;
+            text-shadow:0 2px 6px rgba(0,0,0,0.4);
+            box-shadow:0 10px 28px rgba(0,0,0,0.35);
+        }
+        button:hover{
+            transform:translateY(-3px);
+            box-shadow:0 15px 40px rgba(0,0,0,0.5);
+        }
+        .login-link{
+            margin-top:18px;
+            text-align:center;
+            color:white;
+            font-size:14px;
+        }
+        .login-link a{
+            color:var(--muted);
+            font-weight:600;
+            text-decoration:none;
+        }
+        .login-link a:hover{
+            text-decoration:underline;
+        }
+        .back-link{
+            margin-top:24px;
+            text-align:center;
+            color:white;
+            font-size:14px;
+        }
+        .back-link a{
+            color:var(--accent-start);
+            font-weight:600;
+            text-decoration:none;
+        }
+        .back-link a:hover{
+            text-decoration:underline;
+        }
+        @media(max-width:480px){
+            .register-container{padding:26px}
+        }
+    </style>
+    <!-- theme stylesheet removed (manual revert) -->
+</head>
+<body>
+    <!-- theme placeholder removed (manual revert) -->
+    <link rel="stylesheet" href="styles/common.css">
+    <header class="site-header">
+        <div class="site-brand">
+            <img src="logo.svg" alt="Logo" class="site-logo">
+            <div>
+                <div class="site-title">Sunday Attendance</div>
+            </div>
+        </div>
+    </header>
+    <div class="register-container">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Register</button>
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+            <div class="back-link">
+                ← <a href="index.html">Back to Home</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                    credentials: 'same-origin'
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(data.error || 'Registration failed');
+                }
+            } catch (err) {
+                alert('Network error');
+            }
+        });
+    </script>
+</body>
+    <!-- theme script removed (manual revert) -->
+</html>

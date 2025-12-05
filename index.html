@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Welcome — Sunday Attendance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Core variables and dashboard-aligned controls to match dashboard.html */
+        :root{
+            --radius: 18px;
+            --bg-gradient: radial-gradient(circle at top,#4e1ecf 0%, #311a65 45%, #1a1035 100%);
+            --glass: rgba(255,255,255,0.10);
+            --glass-heavy: rgba(255,255,255,0.18);
+            --border-glass: rgba(255,255,255,0.22);
+            --accent-start: #ffb703;
+            --accent-end: #ff006e;
+            --text: #ffffff;
+            --muted: #e6e6e6;
+            font-family: Poppins, Inter, system-ui, -apple-system, "Segoe UI";
+        }
+
+        *{ box-sizing: border-box; }
+        html,body{height:100%;margin:0}
+        body{
+            margin:0;
+            background: var(--bg-gradient);
+            color: var(--text);
+            font-family: Poppins, system-ui, sans-serif;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .container{width:100%;max-width:1100px;margin:0 auto;padding:38px;display:grid;grid-template-columns:1fr 420px;gap:34px}
+
+        /* Header adjustments to harmonize with dashboard look */
+        header.site-header{
+            background: linear-gradient(135deg,#6a00f4 0%,#9b019b 100%);
+            padding: 18px 24px;
+            margin-bottom:20px;
+            border-radius:16px;
+            box-shadow:0 12px 36px rgba(0,0,0,0.45);
+            position:relative;z-index:2;
+        }
+        .site-title{color:#fff;font-size:24px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,0.5)}
+        .site-sub{color:#f1e7ff;font-size:13px}
+
+        h1{font-size:46px;margin:0 0 14px 0;color:var(--text)}
+        p.lead{color:var(--muted);margin:0 0 18px 0}
+
+        /* Controls and cards similar to dashboard */
+        .card-right{background: rgba(0,0,0,0.45); padding:26px; border-radius:20px; border:1px solid rgba(255,255,255,0.12);}
+        .card-title{font-size:18px;color:#fff;margin:0 0 8px}
+        .small-muted{color:var(--muted);font-size:13px}
+
+        /* Buttons: support <a> and <button> with same classes */
+        .btn{display:inline-block;text-decoration:none;text-align:center}
+        .btn-primary{
+            padding:14px 20px;border-radius:14px;
+            background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+            color:#fff;font-weight:800;border:none;cursor:pointer;
+            box-shadow:0 16px 40px rgba(0,0,0,0.25);transition:.25s;display:inline-block
+        }
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 55px rgba(0,0,0,0.35)}
+        .btn-ghost{display:inline-block;padding:12px 18px;border-radius:12px;background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.12);color:#fff;font-weight:700}
+
+        .features{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+        .feature{padding:14px 20px;border-radius:16px;background:linear-gradient(120deg,rgba(255,183,3,0.08),rgba(255,0,110,0.06));color:#fff}
+
+        @media(max-width:980px){.container{grid-template-columns:1fr}.card-right{order:-1}}
+    </style>
+    <style>
+        /* Tiny loading spinner for CTA buttons */
+        @keyframes smallSpin { to { transform: rotate(360deg); } }
+        .btn.loading { opacity: 0.85; pointer-events: none; position: relative; }
+        .btn.loading::after{
+            content: '';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.85);
+            border-top-color: transparent;
+            animation: smallSpin 0.7s linear infinite;
+        }
+    </style>
+    <!-- theme stylesheet removed (manual revert) -->
+    <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+    <!-- theme placeholder removed (manual revert) -->
+    <header class="site-header">
+        <div class="site-brand">
+            <img src="logo.svg" alt="Logo" class="site-logo">
+            <div>
+                <div class="site-title">Ministry Of Repentance And Holiness</div>
+                <div class="site-sub">Prepare the way, The Messiah is coming</div>
+            </div>
+        </div>
+    </header>
+    <main class="container with-header" role="main">
+        <section class="hero">
+            
+            <h1>Umoja Main Altar attendance dashboard</h1>
+            <p class="lead">Track attendance, export reports, and manage members with a clean, modern interface inspired by Canva-style layouts.</p>
+
+                <div class="features" aria-hidden="true">
+                    <div class="feature">Easy check-in</div>
+                    <div class="feature">CSV export</div>
+                    <div class="feature">Member management</div>
+                </div>
+
+                <div class="hero-illustration fade-in-up float-slow">
+                    <!-- Simple church illustration (original SVG) -->
+                    <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Church illustration">
+                        <defs>
+                                    <linearGradient id="g1" x1="0" x2="1">
+                                        <stop offset="0" stop-color="var(--accent-start)"/>
+                                        <stop offset="1" stop-color="var(--accent-end)"/>
+                                    </linearGradient>
+                        </defs>
+                        <rect x="0" y="0" width="100%" height="100%" rx="18" fill="url(#g1)" opacity="0.06" />
+                        <!-- ground -->
+                        <rect x="0" y="340" width="800" height="80" fill="var(--glass)" />
+                        <!-- building body -->
+                        <rect x="220" y="180" width="360" height="160" rx="12" fill="var(--glass-heavy)" />
+                        <!-- roof -->
+                        <polygon points="200,200 400,90 600,200" fill="var(--glass)" />
+                        <!-- door -->
+                        <rect x="370" y="260" width="60" height="80" rx="6" fill="var(--card)" />
+                        <!-- cross on tower -->
+                        <rect x="380" y="140" width="40" height="80" rx="6" fill="var(--card)" />
+                        <rect x="395" y="120" width="10" height="40" rx="3" fill="var(--btn-text)" />
+                    </svg>
+                </div>
+        </section>
+
+        <aside class="card-right fade-in-up" aria-label="Get started">
+            <h3 class="card-title">Get started</h3>
+            <p class="small-muted">Create an account or log in to manage your Sunday's attendance.</p>
+            <div class="cta">
+                                <a href="register.html" class="btn btn-primary" role="button">Create account</a>
+                                <a href="login.html" class="btn btn-ghost" role="button">Log in</a>
+            </div>
+            <div class="muted-block">No credit card required • Secure sessions • Exportable reports</div>
+        </aside>
+    </main>
+        <script>
+            // Show a tiny loading spinner on CTA clicks to indicate navigation
+            document.addEventListener('DOMContentLoaded', () => {
+                document.querySelectorAll('.cta a.btn').forEach(a => {
+                    a.addEventListener('click', (e) => {
+                        const href = a.getAttribute('href');
+                        if (!href || href.startsWith('#')) return; // don't intercept anchors
+                        e.preventDefault();
+                        a.classList.add('loading');
+                        // small delay so spinner is visible briefly before navigation
+                        setTimeout(() => { window.location.href = href; }, 220);
+                    });
+                });
+            });
+        </script>
+</body>
+    <!-- theme script removed (manual revert) -->
+</html>

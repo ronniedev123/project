@@ -1,0 +1,23 @@
+/* Theme system removed by manual revert.
+   If you need to reintroduce theming, restore from backups/manual-revert-20251202-0001/.
+*/
+
+:root{
+  /* Basic variables used by pages before theming was added */
+  --bg: linear-gradient(180deg,#f7f9fc,#ffffff);
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent-start: #2563eb;
+  --accent-end: #ef4444;
+  --btn-text: #ffffff;
+  --glass: rgba(255,255,255,0.8);
+  --glass-heavy: rgba(255,255,255,0.6);
+  --border-glass: rgba(0,0,0,0.06);
+  --radius: 12px;
+}
+
+/* Minimal fallback styles so pages remain usable */
+body{background:var(--bg);color:var(--text)}
+.btn{background:linear-gradient(90deg,var(--accent-start),var(--accent-end));color:var(--btn-text);border-radius:8px;padding:8px 12px;border:none}
+.card{background:var(--card);border-radius:var(--radius)}

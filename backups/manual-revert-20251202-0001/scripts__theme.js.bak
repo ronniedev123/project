@@ -1,0 +1,71 @@
+(function(){
+  const THEMES = [
+    { id: 'pixelflow', name: 'PixelFlow' },
+    { id: 'digital-prism', name: 'Digital Prism' },
+    { id: 'modernpixel', name: 'ModernPixel' },
+    { id: 'nexus-point', name: 'Nexus Point' },
+    { id: 'vanguard', name: 'Vanguard' }
+  ];
+
+  const STORAGE_KEY = 'siteTheme';
+
+  function applyTheme(id){
+    // remove existing theme- classes
+    document.documentElement.classList.remove(...Array.from(document.documentElement.classList).filter(c=>c.startsWith('theme-')));
+    const cls = 'theme-' + id;
+    document.documentElement.classList.add(cls);
+    try{ localStorage.setItem(STORAGE_KEY, id); }catch(e){}
+    // attempt to persist server-side when logged in
+    try{
+      fetch('/api/user/theme', { method: 'POST', credentials: 'same-origin', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ theme: id }) }).catch(()=>{});
+    } catch(e){}
+  }
+
+  function createSwitcher(){
+    const container = document.createElement('div');
+    container.className = 'theme-switcher';
+    const label = document.createElement('label'); label.textContent = 'Theme';
+    const select = document.createElement('select'); select.setAttribute('aria-label','Theme selector');
+    THEMES.forEach(t=>{ const opt = document.createElement('option'); opt.value = t.id; opt.textContent = t.name; select.appendChild(opt); });
+    select.addEventListener('change', (e)=> applyTheme(e.target.value));
+    container.appendChild(label); container.appendChild(select);
+
+    // If page has a header or placeholder, insert inline in header; else append floating
+    const header = document.querySelector('header.app-header') || document.getElementById('theme-placeholder');
+    if (header) {
+      container.classList.add('inline');
+      // minimal inline style adjustments for header placement
+      container.style.position = 'static'; container.style.boxShadow = 'none'; container.style.marginLeft = 'auto';
+      header.appendChild(container);
+    } else {
+      document.body.appendChild(container);
+    }
+    return select;
+  }
+
+  // Initialize
+  async function init(){
+    // Try to get server-side saved theme first
+    let serverTheme = null;
+    try{
+      const res = await fetch('/api/user/theme', { credentials: 'same-origin' });
+      if (res.ok) {
+        const j = await res.json(); if (j && j.theme) serverTheme = j.theme;
+      }
+    } catch(e){}
+
+    // Apply stored (local) theme or server theme or default to pixelflow (server preferred)
+    let stored = null; try{ stored = localStorage.getItem(STORAGE_KEY); }catch(e){}
+    const initial = serverTheme || stored || 'pixelflow';
+    applyTheme(initial);
+
+    // Add switcher UI after DOM ready
+    if (document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', ()=>{ const sel = createSwitcher(); sel.value = initial; });
+    } else { const sel = createSwitcher(); sel.value = initial; }
+  }
+
+  // Expose to window for debugging
+  window.themeManager = { applyTheme };
+  init();
+})();

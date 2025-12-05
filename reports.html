@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monthly Reports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+        --radius: 18px;
+        --bg-gradient: radial-gradient(circle at top,
+            #4e1ecf 0%, #311a65 45%, #1a1035 100%);
+        --glass: rgba(255,255,255,0.10);
+        --glass-heavy: rgba(255,255,255,0.18);
+        --border-glass: rgba(255,255,255,0.22);
+
+        --accent-start: #ffb703;
+        --accent-end: #ff006e;
+
+        --text: #ffffff;
+        --text-light: #ffffff;
+        --text-dark: #fdfdfd;
+        --muted: #e6e6e6;
+
+        --card: rgba(255,255,255,0.08);
+        --card-bg: rgba(255,255,255,0.12);
+
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI";
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+        margin:0;
+        background: var(--bg-gradient);
+        color: var(--text);
+        padding:20px;
+    }
+
+    /* HEADER */
+    header.site-header{
+        background: linear-gradient(135deg,#6a00f4 0%,#9b019b 100%);
+        padding:18px 24px;
+        margin-bottom:20px;
+        border-radius:16px;
+        box-shadow:0 12px 36px rgba(0,0,0,0.45);
+        position:relative;
+        z-index:2;
+    }
+    header.site-header::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,0.55);
+        backdrop-filter:blur(6px);
+        border-radius:16px;
+        z-index:-1;
+    }
+
+    .site-title{
+        color:#fff;
+        font-size:24px;
+        font-weight:700;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    /* CONTAINER */
+    .container{
+        max-width:1100px;
+        margin:0 auto;
+    }
+
+    /* HEADINGS WITH DARK BACKING */
+    h1, h2, h3{
+        color:#fff !important;
+        padding:6px 12px;
+        display:inline-block;
+        position:relative;
+        text-shadow:0 2px 8px rgba(0,0,0,0.55);
+    }
+    h1::before, h2::before, h3::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,0.55);
+        border-radius:10px;
+        z-index:-1;
+    }
+
+    /* CONTROLS */
+    .controls{
+        display:flex;
+        gap:12px;
+        align-items:center;
+        background:rgba(0,0,0,0.45);
+        padding:18px;
+        margin:20px 0;
+        border-radius:var(--radius);
+        border:1px solid rgba(255,255,255,0.25);
+        backdrop-filter:blur(12px);
+        color:white !important;
+        box-shadow:0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    label{
+        font-weight:600;
+        color:white !important;
+    }
+
+    input[type=number]{
+        padding:12px;
+        border-radius:12px;
+        border:1px solid rgba(255,255,255,0.45);
+        background:rgba(0,0,0,0.35) !important;
+        color:#fff !important;
+    }
+
+    /* BUTTONS */
+    .btn{
+        background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+        padding:12px 20px;
+        border-radius:12px;
+        border:none;
+        cursor:pointer;
+        color:white !important;
+        font-weight:600;
+        text-shadow:0 2px 6px rgba(0,0,0,0.4);
+        box-shadow:0 10px 28px rgba(0,0,0,0.35);
+        transition:0.25s;
+    }
+    .btn:hover{
+        transform:translateY(-3px);
+        box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    }
+    .btn.secondary{
+        background:rgba(255,255,255,0.22) !important;
+        border:1px solid rgba(255,255,255,0.35);
+    }
+
+    /* BACK LINK */
+    .back-link{
+        margin-left:auto;
+        color:#ffd86b !important;
+        text-decoration:none;
+        font-weight:600;
+    }
+
+    /* CHART CARD */
+    .chart{
+        background:rgba(0,0,0,0.45) !important;
+        padding:20px;
+        border-radius:18px;
+        box-shadow:0 12px 40px rgba(0,0,0,0.25);
+        backdrop-filter:blur(12px);
+        margin-bottom:20px;
+    }
+
+    .canvas-chart{
+        width:100%;
+        height:350px !important;
+        border-radius:12px;
+    }
+
+    /* TABLE */
+    table{
+        width:100%;
+        border-collapse:collapse;
+        background:rgba(0,0,0,0.45) !important;
+        border-radius:18px;
+        overflow:hidden;
+        box-shadow:0 12px 40px rgba(0,0,0,0.25);
+        backdrop-filter:blur(12px);
+        margin-top:25px;
+    }
+
+    thead th{
+        background:linear-gradient(135deg,#ffb70340,#ff006e40);
+        padding:14px;
+        font-weight:700;
+        position:relative;
+        color:white !important;
+    }
+    thead th::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,0.45);
+        backdrop-filter:blur(4px);
+        z-index:-1;
+    }
+
+    tbody td{
+        padding:14px;
+        color:#fff !important;
+        border-bottom:1px solid rgba(255,255,255,0.15);
+        text-shadow:0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    tbody tr:hover{
+        background:rgba(255,255,255,0.18) !important;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:760px){
+        .controls{flex-wrap:wrap;}
+        table th, td{padding:10px;}
+        .container{padding:0 8px;}
+    }
+</style>
+  <!-- theme stylesheet removed (manual revert) -->
+</head>
+<body>
+  <!-- theme placeholder removed (manual revert) -->
+  <link rel="stylesheet" href="styles/common.css">
+  <header class="site-header">
+    <div class="site-brand">
+      <img src="logo.svg" alt="Logo" class="site-logo">
+      <div>
+        <div class="site-title">Sunday Attendance</div>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <h1>Monthly Attendance Report (Congregation)</h1>
+    <div class="controls">
+      <label>Year: <input type="number" id="r_year" value="2025" class="input-wide"></label>
+      <label>Month:
+        <select id="r_month" class="input-wide">
+          <option value="1">Jan</option>
+          <option value="2">Feb</option>
+          <option value="3">Mar</option>
+          <option value="4">Apr</option>
+          <option value="5">May</option>
+          <option value="6">Jun</option>
+          <option value="7">Jul</option>
+          <option value="8">Aug</option>
+          <option value="9">Sep</option>
+          <option value="10">Oct</option>
+          <option value="11">Nov</option>
+          <option value="12">Dec</option>
+        </select>
+      </label>
+      <button id="r_load" class="btn">Load Yearly Averages</button>
+      <button id="r_monthly" class="btn">Show Monthly Report</button>
+      <button id="r_export" class="btn secondary">Export CSV</button>
+      <a href="dashboard.html" class="back-link">← Back</a>
+    </div>
+
+    <div class="chart card">
+      <div class="chart-controls">
+        <button id="r_download" class="btn download-chart">Download Chart PNG</button>
+      </div>
+      <canvas id="reportChart" class="canvas-chart"></canvas>
+    </div>
+
+    <table id="reportTable">
+      <thead><tr><th>Month</th><th>Average %</th><th>Remark</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script>
+    function todayDefaults(){const n=new Date();document.getElementById('r_year').value=n.getFullYear();}
+
+    async function loadReport(){
+      const year = parseInt(document.getElementById('r_year').value,10) || (new Date()).getFullYear();
+      await loadYearlyReport(year);
+    }
+
+    async function loadYearlyReport(year){
+      const months = Array.from({length:12}, (_,i) => i+1);
+      const fetches = months.map(m => fetch(`/api/reports/month?year=${year}&month=${m}`, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : [] ).catch(()=>[]));
+      const results = await Promise.all(fetches);
+      const labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const data = results.map(rows => {
+        if (!rows || rows.length === 0) return 0;
+        const sum = rows.reduce((s,r) => s + (typeof r.percent === 'number' ? r.percent : 0), 0);
+        return Math.round(sum / rows.length);
+      });
+      lastYearlyData = months.map((m,i)=>({ month: m, avgPercent: data[i], remark: data[i] >= 75 ? 'Good' : (data[i] >= 50 ? 'Fair' : 'Poor') }));
+      renderTable(lastYearlyData);
+      renderChartFromArrays(labels, data, 'Avg Attendance %');
+    }
+
+    function renderTable(rows){
+      const tbody=document.querySelector('#reportTable tbody');tbody.innerHTML='';
+      rows.forEach(r=>{
+        const tr=document.createElement('tr');
+        const monthName = new Date(new Date().getFullYear(), (r.month||0)-1, 1).toLocaleString(undefined,{month:'short'});
+        tr.innerHTML = `<td>${monthName}</td><td>${r.avgPercent}%</td><td>${r.remark}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    let reportChart = null;
+    let lastYearlyData = null;
+    function renderChartFromArrays(labels, data, seriesLabel){
+      const canvas = document.getElementById('reportChart');
+      const ctx = canvas.getContext('2d');
+      if (reportChart) reportChart.destroy();
+      if (window.Chart && window.ChartDataLabels) {
+        try { Chart.register(ChartDataLabels); } catch (e) {}
+      }
+      // create a vertical gradient that follows the canvas height
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 400);
+      const style = getComputedStyle(document.documentElement);
+      const c1 = style.getPropertyValue('--accent-start') || '#6B46FF';
+      const c2 = style.getPropertyValue('--accent-end') || '#FF6B6B';
+      grad.addColorStop(0, c1.trim());
+      grad.addColorStop(1, c2.trim());
+
+      reportChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: seriesLabel,
+            data,
+            backgroundColor: grad,
+            borderRadius: 8,
+            borderSkipped: false,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, min: 0, max: 100, ticks: { stepSize: 10, callback: v => v + '%', font: { size: 14, weight: '600' } }, grid: { color: 'rgba(15,23,42,0.06)' } },
+            x: { ticks: { font: { size: 13 } }, grid: { display: false } }
+          },
+          plugins: {
+            legend: { display: false },
+            datalabels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text') || '#0f172a', anchor: 'end', align: 'end', formatter: v => v + '%', font: { size: 12, weight: '600' } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed.y}%` } }
+          },
+          layout: { padding: { top: 10, bottom: 6 } }
+        }
+      });
+      const btn = document.getElementById('r_download');
+      if (btn) btn.onclick = () => {
+        if (!reportChart) return alert('No chart to download');
+        const url = reportChart.toBase64Image();
+        const a = document.createElement('a'); a.href = url; a.download = `congregation_yearly_averages_${document.getElementById('r_year').value}.png`; document.body.appendChild(a); a.click(); a.remove();
+      };
+    }
+
+    document.getElementById('r_load').addEventListener('click',loadReport);
+    document.getElementById('r_export').addEventListener('click',()=>{
+      const y = document.getElementById('r_year').value;
+      const useMonthly = Array.isArray(lastMonthlyData) && lastMonthlyData.length > 0;
+      const useYearly = Array.isArray(lastYearlyData) && lastYearlyData.length > 0;
+      if (!useMonthly && !useYearly) return alert('No report data loaded');
+      const lines = [];
+      if (useMonthly) {
+        const header = ['Date','AvgPercent','Remark'];
+        lines.push(header.join(','));
+        lastMonthlyData.forEach(r => {
+          const label = new Date(r.date).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+          lines.push([`"${label}"`, r.avgPercent, r.remark].join(','));
+        });
+      } else {
+        const header = ['Month','AvgPercent','Remark'];
+        lines.push(header.join(','));
+        lastYearlyData.forEach(r => {
+          const monthLabel = new Date(new Date().getFullYear(), (r.month||0)-1, 1).toLocaleString(undefined,{month:'short'});
+          lines.push([`"${monthLabel}"`, r.avgPercent, r.remark].join(','));
+        });
+      }
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = useMonthly ? `congregation_monthly_report_${y}_${document.getElementById('r_month').value}.csv` : `congregation_monthly_averages_${y}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+    todayDefaults();loadReport();
+    // Helper to convert 1–12 into Jan–Dec
+    function monthName(m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1]; }
+
+    // ===============================
+    // MONTHLY REPORT HANDLER (SUNDAY AVERAGES)
+    // Shows the congregation average for each Sunday in the selected month
+    // ===============================
+    // replicate server's listSundays to compute the same UTC-based dates
+    function listSundaysClient(year, month){
+      const dates = [];
+      const m = month - 1;
+      let d = new Date(Date.UTC(year, m, 1));
+      while (d.getUTCDay() !== 0) d.setUTCDate(d.getUTCDate() + 1);
+      while (d.getUTCFullYear() === year && d.getUTCMonth() === m) {
+        dates.push(d.toISOString().slice(0,10));
+        d.setUTCDate(d.getUTCDate() + 7);
+      }
+      return dates;
+    }
+
+    let lastMonthlyData = null;
+
+    async function loadMonthlyReport(year, month){
+      try{
+        const sundays = listSundaysClient(year, month);
+        if (!sundays.length) return alert('No Sundays found for that month');
+
+        // get total members so we can compute % present
+        const mres = await fetch('/api/members', { credentials: 'same-origin' });
+        if (!mres.ok) return alert('Failed to fetch members');
+        const members = await mres.json();
+        const totalMembers = Array.isArray(members) ? members.length : 0;
+        if (totalMembers === 0) return alert('No members in the system');
+
+        // fetch attendance for each sunday
+        const fetches = sundays.map(d => fetch(`/api/attendance?date=${d}`, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : []).catch(()=>[]));
+        const results = await Promise.all(fetches);
+
+        const labels = [];
+        const data = [];
+        const tbody = document.querySelector('#reportTable tbody'); tbody.innerHTML = '';
+
+        results.forEach((rows, idx) => {
+          // rows: array of attendance rows for that date
+          const presentCount = Array.isArray(rows) ? rows.filter(r => Number(r.present) === 1).length : 0;
+          const percent = Math.round((presentCount / totalMembers) * 100);
+          let remark = 'Poor'; if (percent >= 75) remark = 'Good'; else if (percent >= 50) remark = 'Fair';
+          const date = sundays[idx];
+          const label = new Date(date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+          labels.push(label);
+          data.push(percent);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${label}</td><td>${percent}%</td><td>${remark}</td>`;
+          tbody.appendChild(tr);
+        });
+
+        renderChartFromArrays(labels, data, `Avg Attendance % — ${monthName(month)} ${year}`);
+        lastMonthlyData = sundays.map((d,i) => ({ date: d, avgPercent: data[i], remark: data[i] >= 75 ? 'Good' : (data[i] >= 50 ? 'Fair' : 'Poor') }));
+        // clear yearly cache so export behaves predictably (export prefers monthly when present)
+        lastYearlyData = null;
+      } catch (err) {
+        console.error('Monthly report error', err); alert('Error loading monthly report');
+      }
+    }
+
+    document.getElementById('r_monthly').addEventListener('click', () => {
+      const year = parseInt(document.getElementById('r_year').value,10) || (new Date()).getFullYear();
+      const month = parseInt(document.getElementById('r_month').value,10) || (new Date().getMonth()+1);
+      loadMonthlyReport(year, month);
+    });
+  </script>
+  <!-- theme script removed (manual revert) -->
+</body>
+</html>

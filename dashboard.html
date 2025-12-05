@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard</title>
+    <style>
+    :root{
+    --radius: 18px;
+    --bg-gradient: radial-gradient(circle at top,
+        #4e1ecf 0%, #311a65 45%, #1a1035 100%);
+    --glass: rgba(255,255,255,0.10);
+    --glass-heavy: rgba(255,255,255,0.18);
+    --border-glass: rgba(255,255,255,0.22);
+
+    /* Stained-Glass Church Accents */
+    --accent-start: #ffb703;
+    --accent-end: #ff006e;
+
+    /* Improved Readability */
+    --text: #ffffff;
+    --text-light: #ffffff;
+    --text-dark: #fdfdfd;
+    --muted: #e6e6e6;
+
+    --card: rgba(255,255,255,0.08);
+    --card-bg: rgba(255,255,255,0.12);
+
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI";
+}
+
+*{ box-sizing: border-box; }
+body{
+    margin:0;
+    background: var(--bg-gradient);
+    color: var(--text);
+}
+
+/* ============================= */
+/* HEADER WITH DARK OVERLAY FIX  */
+/* ============================= */
+
+header.app-header{
+    background: linear-gradient(135deg,#6a00f4 0%,#9b019b 100%);
+    padding: 18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom: 2px solid rgba(255,255,255,0.25);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+    position: relative;
+    z-index: 3;
+}
+header.app-header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(6px);
+    z-index:-1;
+}
+
+header.app-header h1{
+    color:#fff;
+    font-size:26px;
+    font-weight:700;
+    text-shadow:0 2px 6px rgba(0,0,0,0.5);
+}
+
+/* ============================= */
+/* NAV LINKS WITH DARK BACKING   */
+/* ============================= */
+
+nav.top-nav a{
+    position:relative;
+    z-index:2;
+    color:white;
+    padding:10px 16px;
+    font-weight:600;
+    text-decoration:none;
+    border-radius:12px;
+    transition:.25s;
+}
+nav.top-nav a::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    backdrop-filter:blur(4px);
+    border-radius:12px;
+    z-index:-1;
+}
+nav.top-nav a:hover{
+    background: linear-gradient(135deg,var(--accent-start),var(--accent-end));
+    box-shadow:0 10px 28px rgba(0,0,0,0.3);
+}
+
+/* ============================= */
+/* CONTROLS / PANELS (Darkened)  */
+/* ============================= */
+
+.controls, #memberForm, table, .modal-card{
+    background: rgba(0,0,0,0.45) !important;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius);
+    backdrop-filter: blur(16px);
+    padding:18px;
+    margin:20px;
+    color:#fff !important;
+    box-shadow:0 12px 40px rgba(0,0,0,0.25);
+}
+
+label{
+    color:#ffffff !important;
+    font-weight:600;
+}
+
+/* ============================= */
+/* INPUTS                        */
+/* ============================= */
+
+input, select{
+    background:rgba(0,0,0,0.35) !important;
+    border:1px solid rgba(255,255,255,0.45) !important;
+    padding:12px;
+    border-radius:12px;
+    color:#fff !important;
+}
+
+input::placeholder{
+    color:#f1f1f1 !important;
+}
+
+/* ============================= */
+/* BUTTONS                       */
+/* ============================= */
+
+button{
+    background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+    border:none;
+    padding:12px 20px;
+    border-radius:12px;
+    color:white !important;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+    text-shadow:0 2px 6px rgba(0,0,0,0.4);
+    box-shadow:0 10px 28px rgba(0,0,0,0.35);
+}
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* Ghost buttons */
+.ghost{
+    background:rgba(255,255,255,0.22) !important;
+    border:1px solid rgba(255,255,255,0.35);
+    color:white !important;
+}
+.ghost:hover{
+    background:rgba(255,255,255,0.30) !important;
+}
+
+/* ============================= */
+/* HEADINGS WITH DARK OVERLAYS   */
+/* ============================= */
+
+h1, h2, h3{
+    position:relative;
+    padding:6px 12px;
+    display:inline-block;
+    color:#fff !important;
+    text-shadow:0 2px 8px rgba(0,0,0,0.55);
+}
+h1::before, h2::before, h3::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    border-radius:10px;
+    z-index:-1;
+}
+
+/* ============================= */
+/* TABLE                         */
+/* ============================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+}
+
+table thead th{
+    background:linear-gradient(135deg,#ffb70340,#ff006e40);
+    padding:14px;
+    font-weight:700;
+    position:relative;
+    color:#fff !important;
+}
+table thead th::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    backdrop-filter:blur(4px);
+    z-index:-1;
+}
+
+td{
+    padding:12px 14px;
+    color:#fff !important;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+    text-shadow:0 1px 3px rgba(0,0,0,0.5);
+}
+
+tbody tr:hover{
+    background:rgba(255,255,255,0.22) !important;
+}
+
+/* Member names brighter */
+.member-link{
+    color:#ffd86b !important;
+    font-weight:700;
+}
+
+/* ============================= */
+/* PAGINATION                    */
+/* ============================= */
+
+#pageNumbers button{
+    color:#fff !important;
+}
+.page-info{
+    color:#fff !important;
+}
+
+/* ============================= */
+/* MODAL                         */
+/* ============================= */
+
+#modal{
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(8px);
+}
+
+/* ============================= */
+/* RESPONSIVE                    */
+/* ============================= */
+
+@media(max-width:760px){
+    nav.top-nav{ display:none; }
+    header.app-header{ justify-content:center; }
+    table th, td{ padding:10px; }
+}
+
+    </style>
+    <!-- theme stylesheet removed (manual revert) -->
+</head>
+<body>
+    <header class="app-header">
+        <img src="C:\Users\user\Desktop\project\OIzrMaj77vQn6Ua3Ni8tbB8Mve4i5T24D4KUr12q.jpg" class="logo" alt="Logo">
+        <h1>Sunday Attendance</h1>
+        <nav class="top-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="reports.html">Reports</a>
+            <a href="/api/logout">Logout</a>
+        </nav>
+    </header>
+    <div class="controls">
+        <label for="date">Date:</label>
+        <input type="date" id="date">
+        <button id="load">Load</button>
+        <span id="attendanceLoading" class="spinner" role="status" aria-hidden="true" title="Loading attendance"></span>
+        <button id="save">Save Attendance</button>
+    </div>
+    <div class="controls">
+        <label for="recent">Recent Sundays (N):</label>
+        <input type="number" id="recent" min="1" max="52" value="4" class="recent-input">
+        <button id="export">Export CSV (last N)</button>
+    </div>
+
+    <div class="controls">
+        <label for="search">Search:</label>
+        <div class="search-wrap"><input type="text" id="search" placeholder="Search members..."><button id="search_clear" class="ghost" aria-label="Clear search">✕</button></div>
+        <label for="placeFilter">Place:</label>
+        <select id="placeFilter"><option value="">All</option></select>
+        <label class="filter-present"><input type="checkbox" id="presentOnly"> Present only</label>
+    </div>
+    <!-- pagination controls were moved below the table -->
+
+    <h2>Members</h2>
+    <div id="memberForm">
+        <input type="text" id="m_name" placeholder="Name">
+        <input type="text" id="m_contact" placeholder="Contact">
+        <input type="text" id="m_place" placeholder="Place of stay">
+        <button id="m_add">Add Member</button>
+    </div>
+
+    <table id="membersTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th data-sort="name" aria-sort="none" class="sortable">Member</th>
+                <th>Contact</th>
+                <th>Place</th>
+                <th>Present</th>
+                <th data-sort="attendance" aria-sort="none" class="sortable">Attendance %</th>
+                <th>Remark</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Pagination (moved to bottom) -->
+    <div id="paginationBottom" class="controls pagination-bottom">
+        <label for="pageSize">Per page:</label>
+        <select id="pageSize"><option>10</option><option>25</option><option>50</option></select>
+        <div class="pagination-controls">
+            <button id="firstPage" class="ghost">First</button>
+            <button id="prevPage" class="ghost">Prev</button>
+            <div id="pageNumbers" class="page-numbers"></div>
+            <button id="nextPage" class="ghost">Next</button>
+            <button id="lastPage" class="ghost">Last</button>
+            <span id="pageInfo" class="page-info">1 / 1</span>
+            <label class="go-to">Go to: <input id="goToPage" type="number" min="1"></label>
+        </div>
+    </div>
+
+    <!-- Edit Member Modal -->
+    <div id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal_title" tabindex="-1">
+        <div class="modal-card modal-card--popup">
+            <h3 id="modal_title">Edit Member</h3>
+            <input type="hidden" id="modal_id">
+            <div class="modal-body">
+                <input id="modal_name" placeholder="Name">
+                <input id="modal_contact" placeholder="Contact">
+                <input id="modal_place" placeholder="Place">
+                <div class="modal-actions">
+                    <button id="modal_cancel" class="ghost">Cancel</button>
+                    <button id="modal_save" class="btn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dateInput = document.getElementById('date');
+        const tbody = document.querySelector('#membersTable tbody');
+
+        // In-memory members cache and filter controls
+        let membersData = [];
+        let currentFiltered = [];
+        let currentPage = 1;
+        let pageSize = parseInt(document.getElementById('pageSize').value,10) || 10;
+        const searchInput = document.getElementById('search');
+        const placeFilter = document.getElementById('placeFilter');
+        const presentOnlyCheckbox = document.getElementById('presentOnly');
+        // sorting state (header-click sorting)
+        let sortKey = 'name';
+        let sortDir = 'asc';
+        const pageSizeSelect = document.getElementById('pageSize');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const pageInfo = document.getElementById('pageInfo');
+        const searchClear = document.getElementById('search_clear');
+
+        function renderMembers(list, startIndex){
+            tbody.innerHTML = '';
+            if (!list || list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8">No members found.</td></tr>';
+                return;
+            }
+            list.forEach((m, idx) => {
+                const tr = document.createElement('tr');
+                tr.setAttribute('data-id', m.id);
+                tr.setAttribute('data-place', m.place || '');
+                tr.innerHTML = `
+                    <td class="serial">${startIndex + idx + 1}</td>
+                    <td><a class="member-link" href="member.html?id=${m.id}">${m.name}</a></td>
+                    <td>${m.contact || ''}</td>
+                    <td>${m.place || ''}</td>
+                    <td class="center"><input type='checkbox' data-id='${m.id}'></td>
+                    <td class="center">${m.attendancePercent ?? 0}%</td>
+                    <td class="center">${m.remark || ''}</td>
+                    <td><button class='edit' data-id='${m.id}'>Edit</button> <button class='del' data-id='${m.id}'>Delete</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            attachMemberActions();
+        }
+
+        function updatePlaceFilterOptions(){
+            const places = Array.from(new Set(membersData.map(m => (m.place || '').trim()).filter(Boolean))).sort();
+            // clear existing (except All)
+            placeFilter.innerHTML = '<option value="">All</option>';
+            places.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p;
+                opt.textContent = p;
+                placeFilter.appendChild(opt);
+            });
+        }
+
+        function applySorting(list){
+            if (!list || !list.length) return list;
+            const copy = list.slice();
+            if (sortKey === 'name'){
+                copy.sort((a,b)=> (a.name||'').localeCompare(b.name||''));
+                if (sortDir === 'desc') copy.reverse();
+            } else if (sortKey === 'attendance'){
+                copy.sort((a,b)=> ((a.attendancePercent||0) - (b.attendancePercent||0)));
+                if (sortDir === 'desc') copy.reverse();
+            }
+            return copy;
+        }
+
+        async function applyFilters(){
+            const q = (searchInput.value || '').toLowerCase().trim();
+            const place = placeFilter.value;
+            let filtered = membersData.filter(m => {
+                const hay = ((m.name || '') + ' ' + (m.contact || '') + ' ' + (m.place || '')).toLowerCase();
+                if (q && hay.indexOf(q) === -1) return false;
+                if (place && (m.place || '') !== place) return false;
+                return true;
+            });
+            // store filtered for pagination
+            const sorted = applySorting(filtered);
+            currentFiltered = sorted;
+            // reset page if out of range
+            const totalPages = Math.max(1, Math.ceil(currentFiltered.length / pageSize));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * pageSize;
+            const pageSlice = currentFiltered.slice(start, start + pageSize);
+            renderMembers(pageSlice, start);
+            updatePaginationUI();
+            // after rendering, load attendance for selected date so checkboxes are correct
+            const date = dateInput.value;
+            if (date) {
+                try { await loadAttendance(date); } catch(e){}
+            }
+            // present filter applied after attendance loaded (loadAttendance triggers applyPresentFilter)
+        }
+
+        function applyPresentFilter(){
+            const presentOnly = presentOnlyCheckbox.checked;
+            if (!presentOnly){
+                // show all rows
+                document.querySelectorAll('#membersTable tbody tr').forEach(r => r.style.display = '');
+                return;
+            }
+            // hide rows that are not checked
+            document.querySelectorAll('#membersTable tbody tr').forEach(r => {
+                const id = r.getAttribute('data-id');
+                const cb = r.querySelector("input[type=checkbox][data-id='" + id + "']");
+                if (!cb || !cb.checked) r.style.display = 'none'; else r.style.display = '';
+            });
+        }
+
+        function updatePaginationUI(){
+            const total = currentFiltered.length;
+            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            pageInfo.textContent = `${currentPage} / ${totalPages}`;
+            prevPageBtn.disabled = currentPage <= 1;
+            nextPageBtn.disabled = currentPage >= totalPages;
+            // first/last
+            if (typeof firstPageBtn !== 'undefined') firstPageBtn.disabled = currentPage <= 1;
+            if (typeof lastPageBtn !== 'undefined') lastPageBtn.disabled = currentPage >= totalPages;
+            // goTo input bounds
+            if (typeof goToInput !== 'undefined'){
+                goToInput.max = totalPages;
+                goToInput.min = 1;
+            }
+            // render numeric page buttons
+            if (typeof renderPageNumbers === 'function') renderPageNumbers();
+        }
+
+        prevPageBtn.addEventListener('click', () => { if (currentPage>1){ currentPage--; applyFilters(); } });
+        nextPageBtn.addEventListener('click', () => { const totalPages = Math.max(1, Math.ceil(currentFiltered.length / pageSize)); if (currentPage<totalPages){ currentPage++; applyFilters(); } });
+        pageSizeSelect.addEventListener('change', () => { pageSize = parseInt(pageSizeSelect.value,10)||10; currentPage = 1; applyFilters(); });
+        searchClear.addEventListener('click', () => { searchInput.value = ''; debouncedSearchHandler(); searchInput.focus(); });
+
+        // header-click sorting
+        function setSort(key){
+            if (sortKey === key) sortDir = (sortDir === 'asc') ? 'desc' : 'asc';
+            else { sortKey = key; sortDir = 'asc'; }
+            // update aria-sort on headers
+            document.querySelectorAll('#membersTable thead th.sortable').forEach(th => {
+                const k = th.getAttribute('data-sort');
+                th.setAttribute('aria-sort', (k === sortKey) ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none');
+            });
+            currentPage = 1; applyFilters();
+        }
+
+        document.querySelectorAll('#membersTable thead th.sortable').forEach(th => {
+            th.style.cursor = 'pointer';
+            th.addEventListener('click', () => setSort(th.getAttribute('data-sort')));
+        });
+
+        // pagination extra controls (first/last/go-to)
+        const firstPageBtn = document.getElementById('firstPage');
+        const lastPageBtn = document.getElementById('lastPage');
+        const pageNumbersContainer = document.getElementById('pageNumbers');
+        const goToInput = document.getElementById('goToPage');
+
+        firstPageBtn.addEventListener('click', ()=>{ if (currentPage>1){ currentPage = 1; applyFilters(); } });
+        lastPageBtn.addEventListener('click', ()=>{ const totalPages = Math.max(1, Math.ceil(currentFiltered.length / pageSize)); if (currentPage < totalPages){ currentPage = totalPages; applyFilters(); } });
+        goToInput.addEventListener('keypress', (e)=>{ if (e.key === 'Enter'){ const v = parseInt(goToInput.value,10)||1; const totalPages = Math.max(1, Math.ceil(currentFiltered.length / pageSize)); currentPage = Math.min(Math.max(1,v), totalPages); applyFilters(); } });
+
+        function renderPageNumbers(){
+            pageNumbersContainer.innerHTML = '';
+            const total = currentFiltered.length;
+            const totalPages = Math.max(1, Math.ceil(total / pageSize));
+            const maxButtons = 7;
+            let start = Math.max(1, currentPage - Math.floor(maxButtons/2));
+            let end = start + maxButtons - 1;
+            if (end > totalPages){ end = totalPages; start = Math.max(1, end - maxButtons + 1); }
+            if (start > 1){ const btn = document.createElement('button'); btn.textContent = '...'; btn.className='ghost'; btn.disabled = true; pageNumbersContainer.appendChild(btn); }
+            for(let p = start; p <= end; p++){
+                const b = document.createElement('button');
+                b.textContent = p;
+                b.className = (p === currentPage) ? 'btn' : 'ghost';
+                b.addEventListener('click', ()=>{ currentPage = p; applyFilters(); });
+                pageNumbersContainer.appendChild(b);
+            }
+            if (end < totalPages){ const btn = document.createElement('button'); btn.textContent = '...'; btn.className='ghost'; btn.disabled = true; pageNumbersContainer.appendChild(btn); }
+        }
+
+        function todayISO() {
+            const d = new Date();
+            const iso = d.toISOString().slice(0,10);
+            return iso;
+        }
+
+        async function loadMembers() {
+            tbody.innerHTML = '<tr><td colspan="8">Loading...</td></tr>';
+            try {
+                const res = await fetch('/api/members', { credentials: 'same-origin' });
+                if (!res.ok) throw new Error('Unauthorized');
+                const members = await res.json();
+                membersData = members || [];
+                updatePlaceFilterOptions();
+                await applyFilters();
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="8">Unable to load members. Are you logged in?</td></tr>';
+            }
+        }
+
+                function attachMemberActions() {
+                document.querySelectorAll('button.edit').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        // open modal and populate
+                        const tr = btn.closest('tr');
+                        const name = tr.children[1].textContent;
+                        const contact = tr.children[2].textContent;
+                        const place = tr.children[3].textContent;
+                        document.getElementById('modal_id').value = id;
+                        document.getElementById('modal_name').value = name;
+                        document.getElementById('modal_contact').value = contact;
+                        document.getElementById('modal_place').value = place;
+                        if (typeof openModal === 'function') openModal(); else document.getElementById('modal').style.display = 'block';
+                    });
+                });
+                    document.querySelectorAll('button.del').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            if (!confirm('Delete member?')) return;
+                            const id = btn.getAttribute('data-id');
+                            await fetch('/api/members/' + id, { method: 'DELETE', credentials: 'same-origin' });
+                            await loadMembers();
+                        });
+                    });
+                }
+
+        async function loadAttendance(date) {
+            try {
+                    // show loading indicator and disable Save while fetching
+                    const spinner = document.getElementById('attendanceLoading');
+                    const saveBtn = document.getElementById('save');
+                    if (spinner) { spinner.style.display = 'inline-block'; spinner.setAttribute('aria-hidden','false'); }
+                    if (saveBtn) saveBtn.disabled = true;
+                    const res = await fetch('/api/attendance?date=' + encodeURIComponent(date), { credentials: 'same-origin' });
+                    if (!res.ok) throw new Error('No attendance');
+                    const rows = await res.json();
+                    // Reset all checkboxes
+                    document.querySelectorAll('input[type=checkbox][data-id]').forEach(cb => cb.checked = false);
+                    rows.forEach(r => {
+                        const cb = document.querySelector("input[type=checkbox][data-id='" + r.member_id + "']");
+                        if (cb) cb.checked = r.present === 1;
+                    });
+                    // if present-only filter active, apply it after attendance loaded
+                    applyPresentFilter();
+            } catch (err) {
+                // no attendance yet
+            }
+                finally {
+                    const spinner = document.getElementById('attendanceLoading');
+                    const saveBtn = document.getElementById('save');
+                    if (spinner) { spinner.style.display = 'none'; spinner.setAttribute('aria-hidden','true'); }
+                    if (saveBtn) saveBtn.disabled = false;
+                }
+        }
+
+        async function saveAttendance() {
+            const date = dateInput.value;
+            if (!date) { alert('Select a date'); return; }
+            const records = Array.from(document.querySelectorAll('input[type=checkbox][data-id]')).map(cb => ({
+                member_id: parseInt(cb.getAttribute('data-id'),10),
+                present: cb.checked ? 1 : 0
+            }));
+            try {
+                const res = await fetch('/api/attendance', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ date, records })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok) alert('Saved'); else alert(data.error || 'Save failed');
+            } catch (err) {
+                alert('Network error');
+            }
+        }
+
+        document.getElementById('load').addEventListener('click', () => {
+            const date = dateInput.value || todayISO();
+            dateInput.value = date;
+            loadAttendance(date);
+        });
+        document.getElementById('save').addEventListener('click', saveAttendance);
+
+        // Add member
+        document.getElementById('m_add').addEventListener('click', async () => {
+            const name = document.getElementById('m_name').value.trim();
+            const contact = document.getElementById('m_contact').value.trim();
+            const place = document.getElementById('m_place').value.trim();
+            if (!name) { alert('Name required'); return; }
+            const res = await fetch('/api/members', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, contact, place }) });
+            const data = await res.json();
+            if (res.ok && data.ok) {
+                document.getElementById('m_name').value = '';
+                document.getElementById('m_contact').value = '';
+                document.getElementById('m_place').value = '';
+                await loadMembers();
+            } else {
+                alert(data.error || 'Failed to add');
+            }
+        });
+
+        // Debounce helper
+        function debounce(fn, wait){
+            let t = null;
+            return function(...args){
+                clearTimeout(t);
+                t = setTimeout(()=> fn.apply(this, args), wait);
+            };
+        }
+
+        // Wire up filter controls
+        const debouncedSearchHandler = debounce(() => { currentPage = 1; applyFilters(); }, 250);
+        searchInput.addEventListener('input', debouncedSearchHandler);
+        placeFilter.addEventListener('change', () => { currentPage = 1; applyFilters(); });
+        presentOnlyCheckbox.addEventListener('change', () => applyPresentFilter());
+
+        // Modal behavior: ARIA and focus management
+        (function(){
+            let lastFocused = null;
+            const modal = document.getElementById('modal');
+
+            function getFocusableElements(container){
+                return Array.from(container.querySelectorAll('a[href], button:not([disabled]), textarea, input:not([type=hidden]):not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+            }
+
+            function trapKeydown(e){
+                if (!modal || modal.getAttribute('aria-hidden') === 'true') return;
+                if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+                if (e.key === 'Tab'){
+                    const focusable = getFocusableElements(modal);
+                    if (!focusable.length) { e.preventDefault(); return; }
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (e.shiftKey){
+                        if (document.activeElement === first){
+                            e.preventDefault(); last.focus();
+                        }
+                    } else {
+                        if (document.activeElement === last){
+                            e.preventDefault(); first.focus();
+                        }
+                    }
+                }
+            }
+
+            window.openModal = function(){
+                lastFocused = document.activeElement;
+                modal.style.display = 'flex';
+                modal.setAttribute('aria-hidden','false');
+                // focus first input
+                const first = modal.querySelector('input:not([type=hidden])');
+                (first || modal).focus();
+                document.addEventListener('keydown', trapKeydown);
+            };
+
+            window.closeModal = function(){
+                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden','true');
+                document.removeEventListener('keydown', trapKeydown);
+                if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+            };
+
+            // wire up existing cancel/save buttons
+            document.getElementById('modal_cancel').addEventListener('click', () => closeModal());
+            document.getElementById('modal_save').addEventListener('click', async () => {
+                const id = document.getElementById('modal_id').value;
+                const name = document.getElementById('modal_name').value.trim();
+                const contact = document.getElementById('modal_contact').value.trim();
+                const place = document.getElementById('modal_place').value.trim();
+                if (!name) { alert('Name required'); return; }
+                await fetch('/api/members/' + id, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, contact, place }) });
+                closeModal();
+                await loadMembers();
+            });
+        })();
+
+        // Init
+        dateInput.value = todayISO();
+        (async () => { await loadMembers(); })();
+
+        document.getElementById('export').addEventListener('click', async () => {
+            const n = parseInt(document.getElementById('recent').value, 10) || 4;
+            // open CSV url
+            window.location.href = `/api/attendance/export.csv?n=${n}`;
+        });
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            await fetch("/api/logout", { credentials: "same-origin" });
+            window.location.href = "index.html"; // Redirect after logout
+        });
+    </script>
+</body>
+    <script src="scripts/theme.js"></script>
+</html>

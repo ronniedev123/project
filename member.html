@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Member Details</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <style>
+    :root{
+        --radius: 18px;
+        --bg-gradient: radial-gradient(circle at top,
+            #4e1ecf 0%, #311a65 45%, #1a1035 100%);
+        --glass: rgba(255,255,255,0.10);
+        --glass-heavy: rgba(255,255,255,0.18);
+        --border-glass: rgba(255,255,255,0.22);
+
+        --accent-start: #ffb703;
+        --accent-end: #ff006e;
+
+        --text: #ffffff;
+        --text-light: #ffffff;
+        --text-dark: #fdfdfd;
+        --muted: #e6e6e6;
+
+        --card: rgba(255,255,255,0.08);
+        --card-bg: rgba(255,255,255,0.12);
+
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI";
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+        margin:0;
+        background: var(--bg-gradient);
+        color:#fff;
+        font-family: Inter, sans-serif;
+    }
+
+    /* ============================= */
+    /* HEADER (Same as Dashboard)    */
+    /* ============================= */
+
+    header.site-header{
+        background: linear-gradient(135deg,#6a00f4 0%,#9b019b 100%);
+        padding:18px 24px;
+        margin-bottom:20px;
+        border-radius:16px;
+        box-shadow:0 12px 36px rgba(0,0,0,0.45);
+        position:relative;
+    }
+    header.site-header::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,0.55);
+        backdrop-filter:blur(6px);
+        border-radius:16px;
+        z-index:-1;
+    }
+
+    .site-title{
+        color:#fff;
+        font-size:24px;
+        font-weight:700;
+        text-shadow:0 2px 6px rgba(0,0,0,0.5);
+    }
+
+    /* ============================= */
+    /* HERO BANNER                   */
+    /* ============================= */
+
+    .hero{
+        height:120px;
+        background:rgba(0,0,0,0.45);
+        backdrop-filter:blur(8px);
+        border-bottom-left-radius:16px;
+        border-bottom-right-radius:16px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:#fff;
+        text-shadow:0 2px 8px rgba(0,0,0,0.6);
+        font-size:20px;
+    }
+
+    /* ============================= */
+    /* CARD / CONTAINER (Dashboard Style) */
+    /* ============================= */
+
+    .container{
+        max-width:650px;
+        margin:20px auto;
+        padding:12px;
+    }
+
+    .card{
+        background:rgba(0,0,0,0.45);
+        border-radius:18px;
+        padding:22px;
+        backdrop-filter:blur(16px);
+        border:1px solid rgba(255,255,255,0.25);
+        box-shadow:0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    /* ============================= */
+    /* MEMBER PROFILE AREA           */
+    /* ============================= */
+
+    .member-head{
+        display:flex;
+        gap:18px;
+        align-items:center;
+    }
+
+    .avatar{
+        width:90px;
+        height:90px;
+        border-radius:999px;
+        background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:32px;
+        font-weight:700;
+        color:white;
+        box-shadow:0 8px 22px rgba(0,0,0,0.35);
+    }
+
+    .meta h2{
+        margin:0;
+        font-size:24px;
+        font-weight:700;
+    }
+
+    .meta .muted{
+        color:#f0f0f0;
+        opacity:0.85;
+    }
+
+    /* ============================= */
+    /* INPUTS / CONTROLS             */
+    /* ============================= */
+
+    .small-input{
+        padding:10px;
+        background:rgba(0,0,0,0.35);
+        border-radius:12px;
+        border:1px solid rgba(255,255,255,0.45);
+        color:#fff;
+    }
+    .small-input--narrow{ width:80px; }
+
+    .select-inline{
+        padding:8px;
+        background:rgba(0,0,0,0.35);
+        border:1px solid rgba(255,255,255,0.45);
+        border-radius:10px;
+        color:#fff;
+    }
+
+    .back-link{
+        color:#ffd86b;
+        text-decoration:none;
+        font-weight:600;
+    }
+
+    /* ============================= */
+    /* BUTTONS                       */
+    /* ============================= */
+
+    .btn{
+        background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+        padding:10px 16px;
+        border:none;
+        border-radius:12px;
+        color:white;
+        cursor:pointer;
+        font-weight:600;
+        text-shadow:0 2px 6px rgba(0,0,0,0.4);
+        box-shadow:0 10px 28px rgba(0,0,0,0.35);
+        transition:0.25s;
+    }
+    .btn:hover{
+        transform:translateY(-3px);
+        box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    }
+
+    .download-btn{ margin-left:auto; }
+
+    /* ============================= */
+    /* TABLE                         */
+    /* ============================= */
+
+    table{
+        width:100%;
+        margin-top:20px;
+        border-collapse:collapse;
+        background:rgba(0,0,0,0.45);
+        border-radius:16px;
+        overflow:hidden;
+        backdrop-filter:blur(10px);
+    }
+
+    thead th{
+        background:linear-gradient(135deg,#ffb70340,#ff006e40);
+        padding:14px;
+        font-weight:700;
+        color:white;
+        position:relative;
+    }
+    thead th::after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:rgba(0,0,0,0.45);
+        backdrop-filter:blur(4px);
+        z-index:-1;
+    }
+
+    td{
+        padding:12px;
+        color:white;
+        border-bottom:1px solid rgba(255,255,255,0.15);
+        text-shadow:0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    tbody tr:hover{
+        background:rgba(255,255,255,0.18);
+    }
+
+    /* ============================= */
+    /* CHART CARD                   */
+    /* ============================= */
+
+    .chart-canvas{
+        width:100%;
+        height:350px !important;
+        border-radius:12px;
+        background:rgba(0,0,0,0.35);
+        padding:4px;
+        box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* ============================= */
+    /* RESPONSIVE                   */
+    /* ============================= */
+
+    @media(max-width:640px){
+        .member-head{flex-direction:column;align-items:flex-start;}
+        .container{padding:18px;}
+    }
+</style>
+  <!-- theme stylesheet removed (manual revert) -->
+  <link rel="stylesheet" href="styles/common.css">
+</head>
+<body>
+  <!-- theme placeholder removed (manual revert) -->
+  <header class="site-header">
+    <div class="site-brand">
+      <img src="logo.svg" alt="Logo" class="site-logo">
+      <div>
+        <div class="site-title">Sunday Attendance</div>
+      </div>
+    </div>
+  </header>
+  <div class="hero" role="img" aria-label="Church sanctuary with sunlight"> 
+    
+    <h1>Church Attendance — Member Details</h1>
+  </div>
+  <div class="container">
+    <div class="card">
+      <div class="member-head">
+        <div class="avatar" id="avatar">M</div>
+        <div class="meta">
+          <h2 id="m_name">Member Name</h2>
+          <div class="muted" id="m_contact">Contact</div>
+          <div class="muted" id="m_place">Place</div>
+          <div class="report-controls">
+            <label>Year: <input type="number" id="year" value="2025" class="small-input"></label>
+            <label>Month: <input type="number" id="month" min="1" max="12" value="11" class="small-input small-input--narrow"></label>
+            <label class="toggle-inline"><input type="checkbox" id="yearlyAvg"> Show yearly averages</label>
+            <button id="loadReport" class="btn">Load Report</button>
+            <a id="back" href="dashboard.html" class="back-link">← Back</a>
+          </div>
+        </div>
+      </div>
+      <div id="reportArea">
+        <h3 class="section-title">Monthly Sunday Attendance</h3>
+        <div id="summary" class="muted"></div>
+
+        <div class="controls-row">
+          <div class="controls-row-inner">
+            <label class="label-inline">Chart type:
+              <select id="chartType" class="select-inline">
+                <option value="bar">Bar (present/absent)</option>
+                <option value="line">Line / Area (percent)</option>
+              </select>
+            </label>
+            <button id="downloadChart" class="btn download-btn">Download PNG</button>
+          </div>
+          <canvas id="memberChart" width="480" height="60" class="chart-canvas"></canvas>
+        </div>
+
+        <table id="reportTable">
+          <thead><tr><th>Date</th><th class="center">Present</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script>
+    // register datalabels plugin if available
+    if (window.Chart && window.ChartDataLabels) {
+      try { Chart.register(ChartDataLabels); } catch (e) { console.warn('ChartDataLabels registration failed', e); }
+    }
+    function qs(name){return new URLSearchParams(location.search).get(name)}
+    const id = qs('id');
+    if (!id) location.href = 'dashboard.html';
+
+    async function loadMember(){
+      const res = await fetch('/api/members/' + id, {credentials:'same-origin'});
+      if (!res.ok) { alert('Unauthorized or missing'); return; }
+      const m = await res.json();
+      window.memberName = m.name || '';
+      document.getElementById('m_name').textContent = m.name;
+      document.getElementById('m_contact').textContent = 'Contact: ' + (m.contact || '—');
+      document.getElementById('m_place').textContent = 'Place: ' + (m.place || '—');
+      document.getElementById('avatar').textContent = (m.name || 'M').split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase();
+    }
+
+    let memberChart = null;
+    // wire download button and chart type change
+    function setupChartControls(){
+      const downloadBtn = document.getElementById('downloadChart');
+      const chartTypeSelect = document.getElementById('chartType');
+      if (downloadBtn) downloadBtn.addEventListener('click', () => {
+        if (!memberChart) return alert('No chart to download');
+        const url = memberChart.toBase64Image();
+        const a = document.createElement('a'); a.href = url; a.download = `member_${id}_attendance_${Date.now()}.png`; document.body.appendChild(a); a.click(); a.remove();
+      });
+      if (chartTypeSelect) chartTypeSelect.addEventListener('change', () => { loadReport(); });
+    }
+
+    async function loadReport(){
+      const year = parseInt(document.getElementById('year').value,10);
+      const month = parseInt(document.getElementById('month').value,10);
+      const yearly = document.getElementById('yearlyAvg') && document.getElementById('yearlyAvg').checked;
+      if (yearly) {
+        await loadYearlyMemberReport(year);
+        return;
+      }
+      const res = await fetch(`/api/members/${id}/report?year=${year}&month=${month}`, {credentials:'same-origin'});
+      if (!res.ok) { alert('Failed to load report'); return; }
+      const data = await res.json();
+      const tbody = document.querySelector('#reportTable tbody');
+      tbody.innerHTML = '';
+      data.sundays.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${s.date}</td><td class="center">${s.present ? '✔️' : '—'}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('summary').textContent = `Present ${data.presentCount} of ${data.total} Sundays — ${data.percent}% — ${data.remark}`;
+
+      // render single-month chart
+      renderMemberPresenceChart(data.sundays.map(s => s.date), data.sundays.map(s => s.present ? 100 : 0), 'Monthly Attendance');
+    }
+
+    async function loadYearlyMemberReport(year){
+      const months = Array.from({length:12}, (_,i) => i+1);
+      const fetches = months.map(m => fetch(`/api/members/${id}/report?year=${year}&month=${m}`, { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).catch(()=>null));
+      const results = await Promise.all(fetches);
+      const labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const data = results.map(r => r && typeof r.percent === 'number' ? r.percent : 0);
+      const tbody = document.querySelector('#reportTable tbody');
+      tbody.innerHTML = '';
+      months.forEach((m,i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${labels[i]}</td><td class="center">${data[i]}%</td>`;
+        tbody.appendChild(tr);
+      });
+      const avg = Math.round(data.reduce((s,v)=>s+v,0)/data.length || 0);
+      document.getElementById('summary').textContent = `Year ${year} — Average: ${avg}%`;
+      renderMemberPresenceChart(labels, data, 'Monthly % (Yearly Averages)');
+    }
+
+    function renderMemberPresenceChart(labels, percentData, seriesLabel){
+      const chartType = (document.getElementById('chartType') || {}).value || 'bar';
+      const canvas = document.getElementById('memberChart');
+      const ctx = canvas.getContext('2d');
+      if (memberChart) memberChart.destroy();
+      if (window.Chart && window.ChartDataLabels) { try { Chart.register(ChartDataLabels); } catch (e) {} }
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 350);
+      const style = getComputedStyle(document.documentElement);
+      const c1 = style.getPropertyValue('--accent-start') || '#6B46FF';
+      const c2 = style.getPropertyValue('--accent-end') || '#FF6B6B';
+      const textColor = style.getPropertyValue('--text') || '#0f172a';
+      grad.addColorStop(0, c1.trim());
+      grad.addColorStop(1, c2.trim());
+      const presentFill = grad;
+      const absentFill = 'rgba(200,200,200,0.3)';
+      const dataset = (chartType === 'bar') ? {
+        type: 'bar',
+        data: { labels, datasets: [{ label: seriesLabel, data: percentData, backgroundColor: percentData.map(v=> v>0 ? presentFill : absentFill), borderRadius: 8, maxBarThickness: 48 }] },
+        options: { scales: { y: { beginAtZero: true, min: 0, max: 100, ticks: { stepSize: 10, callback: v => v + '%', font: { size: 12 } }, grid: { color: 'rgba(15,23,42,0.06)' } } , x: { ticks: { font: { size: 12 } }, grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: textColor, formatter: v => v + '%', font: { size: 11 } }, tooltip: { callbacks: { title: (ctx) => ctx[0].label, label: (ctx) => (window.memberName || 'Member') + ': ' + ctx.parsed.y + '%' } } }, responsive: true, maintainAspectRatio: false, layout: { padding: { top: 6, bottom: 6 } } }
+      } : {
+        type: 'line',
+        data: { labels, datasets: [{ label: seriesLabel, data: percentData, fill: true, backgroundColor: presentFill, borderColor: c1.trim(), tension: 0.25, pointRadius: 3 }] },
+        options: { scales: { y: { beginAtZero: true, min: 0, max: 100, ticks: { stepSize: 10, callback: v => v + '%', font: { size: 12 } }, grid: { color: 'rgba(15,23,42,0.06)' } } , x: { ticks: { font: { size: 12 } } } }, plugins: { legend: { display: false }, datalabels: { display: true, color: textColor, formatter: v => v + '%', font: { size: 11 } }, tooltip: { callbacks: { title: (ctx) => ctx[0].label, label: (ctx) => (window.memberName || 'Member') + ': ' + ctx.parsed.y + '%' } } }, responsive: true, maintainAspectRatio: false, layout: { padding: { top: 6, bottom: 6 } } }
+      };
+      memberChart = new Chart(ctx, dataset);
+      const btn = document.getElementById('downloadChart');
+      if (btn) btn.onclick = () => { if (!memberChart) return alert('No chart to download'); const url = memberChart.toBase64Image(); const a = document.createElement('a'); a.href = url; a.download = `member_${id}_attendance_${document.getElementById('year').value}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+    }
+
+    document.getElementById('loadReport').addEventListener('click', loadReport);
+    // init
+    const now = new Date();
+    document.getElementById('year').value = now.getFullYear();
+    document.getElementById('month').value = now.getMonth()+1;
+    loadMember().then(()=>{ setupChartControls(); loadReport(); });
+  </script>
+  
+  <!-- theme script removed (manual revert) -->
+</body>
+</html>

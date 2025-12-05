@@ -1,0 +1,62 @@
+/* Backup of styles/themes.css */
+
+/* Theme system for the project
+   Defines five named themes and base component overrides.
+*/
+:root{
+  --bg: linear-gradient(180deg,#fafbff,#ffffff);
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --accent-start: #6B46FF;
+  --accent-end: #FF6B6B;
+  --btn-text: #ffffff;
+  --glass: rgba(255,255,255,0.6);
+  --glass-heavy: rgba(255,255,255,0.12);
+  --border-glass: rgba(0,0,0,0.06);
+  --radius: 12px;
+}
+
+/* Aliases for legacy pages that reference older variable names */
+:root{
+  --accent: var(--accent-start);
+  --bg-gradient: var(--bg);
+  --card-bg: var(--card);
+  --text-dark: var(--text);
+  --text-light: var(--text);
+}
+
+/* Global overrides for components so existing pages get a consistent look */
+body{background:var(--bg);color:var(--text);}
+.btn{background:linear-gradient(90deg,var(--accent-start),var(--accent-end));color:var(--btn-text);border-radius:10px;padding:8px 12px;border:none}
+.btn.secondary{background:transparent;color:var(--accent-start);border:1px solid rgba(0,0,0,0.06)}
+.card{background:var(--card);border-radius:var(--radius);}
+
+/* Theme: PixelFlow — vibrant cyan/blue */
+.theme-pixelflow{--bg: linear-gradient(180deg,#e6f7ff,#f5fbff);--card:#ffffff;--text:#04263b;--muted:#556b7a;--accent-start:#00c2ff;--accent-end:#0066ff;--btn-text:#ffffff;}
+
+/* Theme: Digital Prism — purple/pink gradient */
+.theme-digital-prism{--bg: linear-gradient(180deg,#f7f0ff,#fff6fb);--card:#ffffff;--text:#0b1020;--muted:#65607a;--accent-start:#7C3AED;--accent-end:#FF6BC9;--btn-text:#ffffff;}
+
+/* Theme: ModernPixel — minimal slate + teal */
+.theme-modernpixel{--bg: linear-gradient(180deg,#fbfcfd,#ffffff);--card:#ffffff;--text:#0b1220;--muted:#72808a;--accent-start:#06b6d4;--accent-end:#0ea5a3;--btn-text:#052b2a;}
+
+/* Theme: Nexus Point Web — dark navy with neon accent */
+.theme-nexus-point{--bg: linear-gradient(180deg,#071029,#071b2b);--card:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));--text:#e6f0ff;--muted:#9fb3d6;--accent-start:#00ffd5;--accent-end:#00b0ff;--btn-text:#031217;}
+
+/* Theme: Vanguard Web Creations — bold orange/red */
+.theme-vanguard{--bg: linear-gradient(180deg,#fff6f2,#fffefc);--card:#ffffff;--text:#111827;--muted:#6b6b6b;--accent-start:#ff7a00;--accent-end:#ff3b30;--btn-text:#ffffff;}
+
+/* Small floating theme switcher container (script injects the element) */
+.theme-switcher{position:fixed;right:18px;top:18px;z-index:9999;display:flex;align-items:center;gap:8px;background:var(--card);box-shadow:0 8px 24px rgba(15,23,42,0.08);padding:8px;border-radius:10px;font-family:inherit}
+.theme-switcher select{padding:8px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:transparent}
+.theme-switcher label{font-size:13px;color:var(--muted);margin-right:6px}
+
+/* Provide stronger focus outlines for accessibility */
+.theme-switcher select:focus{outline:2px solid rgba(0,0,0,0.06);outline-offset:2px}
+
+/* ensure chart canvases and other elements inherit theme colors */
+canvas{background:transparent}
+
+/* Minor helpers */
+.text-muted{color:var(--muted)}
