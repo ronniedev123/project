@@ -1,6 +1,6 @@
 /* Shared site header and logo styles */
 :root{--site-header-border: rgba(0,0,0,0.06)}
-.site-header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:transparent;border-bottom:1px solid var(--site-header-border);position:sticky;top:0;z-index:30}
+.site-header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:transparent;border-bottom:1px solid var(--site-header-border);position:relative;box-sizing:border-box;z-index:30}
 .site-brand{display:flex;align-items:center;gap:12px}
 .site-logo{width:56px;height:56px;object-fit:contain;display:block}
 .site-title{font-size:18px;margin:0;color:var(--text);font-weight:700}
@@ -9,3 +9,21 @@
 
 /* Utility to ensure hero/intro sections don't overlap the sticky header */
 .with-header{padding-top:76px}
+
+/* Responsive safeguards: prevent horizontal overflow caused by large images, svgs, canvases, tables */
+img, svg, canvas { max-width: 100%; height: auto; display: block; }
+table { width: 100%; max-width: 100%; display: block; overflow-x: auto; }
+.chart, .canvas-chart { overflow-x: auto; }
+
+/* Ensure containers don't force horizontal scroll from padding/margins */
+.container, main, body { box-sizing: border-box; }
+
+/* Utility: allow internal scrolling for very wide content instead of whole page */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Break long, unbroken strings to avoid pushing layout horizontally */
+td, th, .site-title, .feature, .muted-block {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	white-space: normal;
+}
